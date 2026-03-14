@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment - SayurBox</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #f0f8ff;
+        font-family: "Roboto", sans-serif;
+      }
+      .payment-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      }
+      .btn-success {
+        width: 100%;
+        background-color: #28a745;
+        border: none;
+        transition: background-color 0.3s;
+      }
+      .btn-success:hover {
+        background-color: #218838;
+      }
+      .alert-success,
+      .alert-danger {
+        margin-top: 20px;
+        display: none;
+      }
+      .form-label {
+        font-weight: bold;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .payment-method-options {
+        display: flex;
+        gap: 20px;
+      }
+      .payment-method-options label {
+        flex-grow: 1;
+        text-align: center;
+      }
+      .payment-method-options input {
+        width: 100%;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="payment-container">
+        <h2 class="text-center text-primary mb-4">Complete Your Payment</h2>
+        <form id="paymentForm" th:action="@{/payment/{orderId}(orderId=${order.orderId})}" method="post">
+          <input type="hidden" name="_method" value="put" />
+          <!-- Input Order ID -->
+          <input
+            type="hidden"
+            id="orderId"
+            name="orderId"
+            th:value="${order.orderId}"
+          />
+        
+          <!-- Input Total Amount -->
+          <div class="mb-3">
+            <label for="amount" class="form-label">Total Amount</label>
+            <input
+              type="amount"
+              id="amount"
+              name="amount"
+              class="form-control"
+              th:value="${order.totalPrice}"
+              value="${order.totalPrice}"
+              readonly
+              min="0"
+              required
+            />
+          </div>
+        
+          <!-- Select Payment Method -->
+          <div class="mb-3">
+            <label for="paymentMethod" class="form-label">Payment Method</label>
+            <select
+              id="paymentMethod"
+              name="paymentMethod"
+              class="form-control"
+              required
+            >
+              <option value="" disabled selected>
+                -- Pilih Metode Pembayaran --
+              </option>
+              <option value="credit_card">Kartu Kredit</option>
+              <option value="bank_transfer">Transfer Bank</option>
+              <option value="ewallet">Dompet Elektronik</option>
+            </select>
+          </div>
+        
+          <!-- Button Submit -->
+          <button type="submit" class="btn btn-success">Bayar Sekarang</button>
+        </form>
+        
+        <div
+          id="paymentSuccess"
+          th:if="${success == true}" 
+        >
+          <a th:href="@{/home}" class="btn btn-success mt-3"
+            >Kembali ke Beranda</a
+          >
+          <p></p>
+          Payment Successful! Thank you for your purchase.
+        </div>
+        <div
+          id="paymentError"
+          class="alert alert-danger text-center"
+          role="alert"
+        >
+          Payment Failed! Please try again.
+        </div>
+      </div>
+    </div>
+</html>
